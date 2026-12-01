@@ -1,0 +1,39 @@
+relationship f801cdb3-7208-4985-8c82-7bad4eb1af13
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_mine.mine_status_date
+	toColumn: LocalDateTable_148c3df0-9426-414b-8493-aee61c9916a5.Date
+
+relationship ac852301-b04d-44bf-a575-03282afe4e9e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_accidents.accident_date
+	toColumn: LocalDateTable_2b39d107-8d6b-46af-8a9b-f8b71a32a809.Date
+
+relationship AutoDetected_bc6df0c8-8ea8-4100-b3a3-c76c097c359b
+	fromColumn: fct_accidents.equipment_group
+	toColumn: dim_equipment_group.equipment_group
+
+relationship AutoDetected_946c73ed-43a3-4288-9f34-74f49eec8c57
+	fromColumn: fct_accidents.mine_id
+	toColumn: dim_mine.mine_id
+
+relationship AutoDetected_6e0b83a5-6e91-4dad-8eb3-8840a92e34b9
+	fromColumn: fct_mine_quarter_safety.mine_id
+	toColumn: dim_mine.mine_id
+
+relationship b1904345-f4f0-4903-ade7-9476c4ec230e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: run_log.logged_at
+	toColumn: LocalDateTable_e6416af2-68d7-42a1-89fd-798b943259e4.Date
+
+relationship 396c42aa-ac7d-7715-7b36-abe091246ca2
+	fromColumn: fct_accidents.accident_date_key
+	toColumn: dim_date.date_key
+
+relationship 84edbbc5-d35a-3408-72c3-95e699883045
+	fromColumn: fct_mine_quarter_safety.quarter_start_date_key
+	toColumn: dim_date.date_key
+
+relationship 38299c9d-0dba-4740-1021-a828627c0968
+	fromColumn: fct_national_quarter_safety.quarter_start_date_key
+	toColumn: dim_date.date_key
+

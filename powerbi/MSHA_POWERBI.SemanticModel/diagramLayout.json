@@ -1,0 +1,125 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 553,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 462.62216291713685,
+            "y": 0
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "45f9f6e1-2e47-419c-89e0-19a1ffa819a9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 14.118845666844948
+          },
+          "nodeIndex": "dim_equipment_group",
+          "nodeLineageTag": "c2948f02-0f27-4598-a9af-fb8630d73742",
+          "size": {
+            "height": 152,
+            "width": 309
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1013.4104018154558,
+            "y": 18
+          },
+          "nodeIndex": "dim_mine",
+          "nodeLineageTag": "e4012bba-6563-4925-ba2a-3c40845163bb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 26.202255104608867,
+            "y": 373
+          },
+          "nodeIndex": "fct_accidents",
+          "nodeLineageTag": "de2f9cd0-53c8-43a3-b823-d0aa2727e49b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 303.62216291713673,
+            "y": 400
+          },
+          "nodeIndex": "fct_mine_quarter_safety",
+          "nodeLineageTag": "aba78145-5fad-4419-8827-036d8849a3eb",
+          "size": {
+            "height": 300,
+            "width": 272
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1098.6221629171368,
+            "y": 418
+          },
+          "nodeIndex": "fct_national_quarter_safety",
+          "nodeLineageTag": "e989be89-723b-494d-9239-fc71dfb698f6",
+          "size": {
+            "height": 300,
+            "width": 300
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1336.6221629171368,
+            "y": 29.059422833422474
+          },
+          "nodeIndex": "run_log",
+          "nodeLineageTag": "cd97b3c3-20f1-41c6-a785-f01de6c4ad3d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1620.6221629171368,
+            "y": 259
+          },
+          "nodeIndex": "_Measure",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

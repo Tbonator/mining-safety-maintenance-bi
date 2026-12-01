@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "equipment_priorities",
+  "displayName": "Equipment safety priorities",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101923'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101923'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "77cfeceb7028c5a97bbb",
+      "target": "73e54cb6ee61e0a512eb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "77cfeceb7028c5a97bbb",
+      "target": "4d0f2015ccd738a542ab",
+      "type": "DataFilter"
+    },
+    {
+      "source": "77cfeceb7028c5a97bbb",
+      "target": "b5c39722128d6e5d32cc",
+      "type": "DataFilter"
+    },
+    {
+      "source": "77cfeceb7028c5a97bbb",
+      "target": "cc00687ed281e413133c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "77cfeceb7028c5a97bbb",
+      "target": "88c65b8e69241440884a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "88c65b8e69241440884a",
+      "target": "73e54cb6ee61e0a512eb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "88c65b8e69241440884a",
+      "target": "4d0f2015ccd738a542ab",
+      "type": "DataFilter"
+    },
+    {
+      "source": "88c65b8e69241440884a",
+      "target": "b5c39722128d6e5d32cc",
+      "type": "DataFilter"
+    },
+    {
+      "source": "88c65b8e69241440884a",
+      "target": "cc00687ed281e413133c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "88c65b8e69241440884a",
+      "target": "77cfeceb7028c5a97bbb",
+      "type": "DataFilter"
+    }
+  ]
+}

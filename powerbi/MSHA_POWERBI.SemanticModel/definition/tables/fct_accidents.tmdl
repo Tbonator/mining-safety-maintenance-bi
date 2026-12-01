@@ -1,0 +1,273 @@
+table fct_accidents
+	lineageTag: de2f9cd0-53c8-43a3-b823-d0aa2727e49b
+
+	column document_no
+		dataType: string
+		lineageTag: 54058b4a-0701-44c5-9907-30abf49b5991
+		summarizeBy: none
+		sourceColumn: document_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column accident_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f32eab7-6e3e-4252-9baa-931386c5bb3f
+		summarizeBy: none
+		sourceColumn: accident_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 62a701fa-5bbb-413a-8a15-549a37fdc973
+		summarizeBy: none
+		sourceColumn: mine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_group
+		dataType: string
+		lineageTag: 011eb58a-04b5-4c36-b4e4-dce47aa22aca
+		summarizeBy: none
+		sourceColumn: equipment_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column accident_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4feaf16b-2900-47cc-a584-53869b4546a1
+		summarizeBy: none
+		sourceColumn: accident_date
+
+		variation Variation
+			isDefault
+			relationship: ac852301-b04d-44bf-a575-03282afe4e9e
+			defaultHierarchy: LocalDateTable_2b39d107-8d6b-46af-8a9b-f8b71a32a809.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bf7a72c-c3a7-497e-a818-f80815ea8a8b
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 35aa00cf-d11f-448a-b286-4f9a1f86504c
+		summarizeBy: sum
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_group
+		dataType: string
+		lineageTag: 3fdc8368-fb4a-447c-a3b7-22b11ecd24e5
+		summarizeBy: none
+		sourceColumn: severity_group
+		sortByColumn: severity_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: b4a0e2ee-4687-468a-a148-71fb67dc02f9
+		summarizeBy: sum
+		sourceColumn: severity_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_fatal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ca7229e1-e612-41ea-b1e3-2b8d694cc56c
+		summarizeBy: none
+		sourceColumn: is_fatal
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_injury
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6e751a80-42b3-4bb6-af1d-346a7469b469
+		summarizeBy: none
+		sourceColumn: is_injury
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_nfdl_injury
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 27584ea4-24db-48f0-a8d8-a06f3fef4e00
+		summarizeBy: none
+		sourceColumn: is_nfdl_injury
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_contractor_injury
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2be084b8-041d-4c75-8ba9-c94034d3c9e6
+		summarizeBy: none
+		sourceColumn: is_contractor_injury
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: fe3f6548-536c-4d39-9a46-c6e805ffb8a3
+		summarizeBy: sum
+		sourceColumn: injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_lost
+		dataType: int64
+		formatString: 0
+		lineageTag: c1ff06e4-304c-4116-8683-8cd010d5a826
+		summarizeBy: sum
+		sourceColumn: days_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_restricted
+		dataType: int64
+		formatString: 0
+		lineageTag: 2966456b-3c1d-4ded-95a2-677cec3317c8
+		summarizeBy: sum
+		sourceColumn: days_restricted
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_equipment_recorded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c1fe43f8-5788-42a0-af77-fb748bff8963
+		summarizeBy: none
+		sourceColumn: is_equipment_recorded
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_mobile_equipment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 94e3b20c-61bc-4c31-b5ea-7a89d0dda0fd
+		summarizeBy: none
+		sourceColumn: is_mobile_equipment
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_type
+		dataType: string
+		lineageTag: f0eec9b3-dd72-4801-8f2b-7d3eecf4554f
+		summarizeBy: none
+		sourceColumn: equipment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column equipment_manufacturer
+		dataType: string
+		lineageTag: a9ad6bbe-23f0-42fa-868b-3822076d2484
+		summarizeBy: none
+		sourceColumn: equipment_manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column accident_type
+		dataType: string
+		lineageTag: 90d63410-e17d-43a7-9a26-7e2921cd1461
+		summarizeBy: none
+		sourceColumn: accident_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column classification
+		dataType: string
+		lineageTag: a6dcf894-2b07-4fcf-a383-50d3b4d31bcb
+		summarizeBy: none
+		sourceColumn: classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column activity
+		dataType: string
+		lineageTag: da3b0216-991c-4e6e-843e-1c490402560c
+		summarizeBy: none
+		sourceColumn: activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation
+		dataType: string
+		lineageTag: 0516262c-2d69-482e-a984-e30f583c4a43
+		summarizeBy: none
+		sourceColumn: occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column body_part
+		dataType: string
+		lineageTag: da7816f1-275e-44c5-afa5-21ac7c4d1e7a
+		summarizeBy: none
+		sourceColumn: body_part
+
+		annotation SummarizationSetBy = Automatic
+
+	column nature_of_injury
+		dataType: string
+		lineageTag: 93dbbd21-d24f-4724-a768-9dc8cf114ccf
+		summarizeBy: none
+		sourceColumn: nature_of_injury
+
+		annotation SummarizationSetBy = Automatic
+
+	column subunit
+		dataType: string
+		lineageTag: 0c306cf8-7a8b-4c13-b695-54d96444fd61
+		summarizeBy: none
+		sourceColumn: subunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_experience_band
+		dataType: string
+		lineageTag: c6e1ee99-ee19-4e3a-8600-22c8d2366466
+		summarizeBy: none
+		sourceColumn: mine_experience_band
+		sortByColumn: mine_experience_band_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_experience_band_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 49c3100d-f48a-4478-8c43-6d44a03e62ee
+		summarizeBy: sum
+		sourceColumn: mine_experience_band_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_accidents = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "mining_dw"),
+				    marts_fct_accidents = Source{[Schema="marts",Item="fct_accidents"]}[Data]
+				in
+				    marts_fct_accidents
+
