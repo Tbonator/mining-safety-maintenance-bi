@@ -22,3 +22,22 @@ dbt/**/logs/
 # Editor backup files and stray logs
 *~
 logs/
+
+# Generated design previews and downloaded validation schemas
+/output/
+
+# Only Power BI project, report and semantic-model artifacts in this folder
+/powerbi/*
+!/powerbi/*.pbip
+!/powerbi/*.Report/
+!/powerbi/*.SemanticModel/
+!/powerbi/.gitignore
+
+# Power BI local state, imported-data caches and temporary files
+**/.pbi/
+**/*.pbix.autorecovery
+**/*.tmp
+
+# Local authoring and validation helpers
+/powerbi/build_recruiter_report.py
+/powerbi/validate_recruiter_report.py
