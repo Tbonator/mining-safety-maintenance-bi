@@ -1,0 +1,30 @@
+model Model
+	culture: en-ZA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dim_date","dim_equipment_group","dim_mine","fct_accidents","fct_mine_quarter_safety","fct_national_quarter_safety","run_log"]
+
+ref table dim_date
+ref table DateTableTemplate_09640e8e-bfbb-446a-971b-e763f40fe9cd
+ref table dim_equipment_group
+ref table dim_mine
+ref table LocalDateTable_148c3df0-9426-414b-8493-aee61c9916a5
+ref table fct_accidents
+ref table LocalDateTable_2b39d107-8d6b-46af-8a9b-f8b71a32a809
+ref table fct_mine_quarter_safety
+ref table fct_national_quarter_safety
+ref table run_log
+ref table LocalDateTable_e6416af2-68d7-42a1-89fd-798b943259e4
+ref table _Measure
+
+ref cultureInfo en-ZA
+

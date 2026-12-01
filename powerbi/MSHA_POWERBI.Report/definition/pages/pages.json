@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "safety_overview",
+    "equipment_priorities",
+    "mine_workforce",
+    "national_benchmark"
+  ],
+  "activePageName": "mine_workforce"
+}

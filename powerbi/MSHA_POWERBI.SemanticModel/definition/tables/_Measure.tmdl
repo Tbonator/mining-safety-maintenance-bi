@@ -1,0 +1,131 @@
+table _Measure
+	lineageTag: 0e13f7ff-d036-4264-91ea-42cb5d47dd80
+
+	measure Accidents = COUNTROWS ( fct_accidents )
+		formatString: 0
+		lineageTag: 432d1181-6b43-4e5c-918f-f3a6942f4195
+
+	measure Injuries =
+			
+			CALCULATE ( [Accidents], fct_accidents[is_injury] = TRUE () )
+		formatString: 0
+		lineageTag: ba847848-afd4-4d15-b4de-2db6d843749a
+
+	measure Fatalities =
+			
+			CALCULATE ( [Accidents], fct_accidents[is_fatal] = TRUE () )
+		formatString: 0
+		lineageTag: d318f42b-6b6f-4f6a-a289-e3d7a85d16bf
+
+	measure 'Days Lost' = SUM ( fct_accidents[days_lost] )
+		formatString: 0
+		lineageTag: ecb83d71-e4f0-43ed-a631-b88a06f352aa
+
+	measure 'Avg Days Lost per Accident' = DIVIDE ( [Days Lost], [Accidents] )
+		lineageTag: a63a9282-3af5-42a7-b397-34b3c34c20bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fatalities per 1,000 Accidents' = DIVIDE ( [Fatalities] * 1000, [Accidents] )
+		lineageTag: bd2c7944-7332-445a-8daa-7d7512fa6db9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Equipment Recorded' =
+			
+			DIVIDE (
+			    CALCULATE ( [Accidents], fct_accidents[is_equipment_recorded] = TRUE () ),
+			    [Accidents]
+			)
+		lineageTag: ebafe4fa-8af2-47f2-8477-604cd117bb35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'National Injuries' = SUM ( fct_national_quarter_safety[injury_count] )
+		formatString: 0
+		lineageTag: 9bc87385-9dbe-4e6d-8d87-594fe4f669f3
+
+	measure 'Total Hours' = SUM ( fct_national_quarter_safety[total_hours_worked] )
+		lineageTag: f6aaba55-4124-41e0-99fb-62bf4dfc116f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Measure
+		lineageTag: 70c0702a-22ed-491d-852b-7c5acebf35fa
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'National Fatalities' = SUM ( fct_national_quarter_safety[fatality_count] )
+		formatString: 0
+		lineageTag: 947d38b6-13e6-463f-9fb5-6a6ebd5c4c06
+
+	measure 'All-Injury Rate' =
+			
+			DIVIDE ( [National Injuries] * 200000, [Total Hours] )
+		lineageTag: 91133683-4158-4006-b3bc-05e3ccf16806
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fatal Injury Rate' =
+			
+			DIVIDE ( [National Fatalities] * 200000, [Total Hours] )
+		lineageTag: 3dad270e-fac5-4ba2-8485-83255ecd833c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All-Injury Rate PY' =
+			
+			CALCULATE ( [All-Injury Rate], SAMEPERIODLASTYEAR ( dim_date[date_day] ) )
+		lineageTag: 0ea25a19-e08e-4651-9b4d-29ee4099663b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All-Injury Rate vs PY %' =
+			
+			DIVIDE ( [All-Injury Rate] - [All-Injury Rate PY], [All-Injury Rate PY] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 16555a15-4f87-4599-a4e4-aa4570f2508f
+
+	measure 'Operator Hours' = SUM ( fct_mine_quarter_safety[hours_worked] )
+		lineageTag: 2e40aac8-5c2b-4e67-9a91-a13cbf0a5e42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operator Injuries' = SUM ( fct_mine_quarter_safety[operator_injury_count] )
+		formatString: 0
+		lineageTag: b55e7869-ec5e-4878-90bf-0907cda3fa77
+
+	measure 'Operator Injury Rate' =
+			
+			DIVIDE ( [Operator Injuries] * 200000, [Operator Hours] )
+		lineageTag: 5ba16f54-7faa-4702-ba07-faeab8254ff0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Successful Load' =
+			
+			CALCULATE (
+			    MAX ( run_log[logged_at] ),
+			    run_log[status] = "success"
+			)
+		formatString: General Date
+		lineageTag: e7304457-01ac-4ebb-98bc-fd50225a5870
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: f2cfece3-301d-43b8-8650-66b068999f77
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = a1e72b62a9b646f6a937f8b673423591
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

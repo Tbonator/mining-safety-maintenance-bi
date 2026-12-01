@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MSHA_POWERBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6fd1e130-2e6c-4433-ae83-b99b04a8502d"
+  }
+}

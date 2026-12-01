@@ -1,0 +1,68 @@
+table run_log
+	lineageTag: cd97b3c3-20f1-41c6-a785-f01de6c4ad3d
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c7fe819-6a67-4416-b0e9-786c80525c8d
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = User
+
+	column pipeline
+		dataType: string
+		lineageTag: 0ad5424d-2e0b-4da9-9804-7abe1f31720f
+		summarizeBy: none
+		sourceColumn: pipeline
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 516e96ff-1366-49d5-851b-b64c539cf64d
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_loaded
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ded01ef-185b-4327-8e87-fc8172bea61b
+		summarizeBy: sum
+		sourceColumn: rows_loaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column message
+		dataType: string
+		lineageTag: 51a128a9-b4b1-4732-ac4d-64de1ad7726d
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = Automatic
+
+	column logged_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 931c1c78-e86f-4b71-9b30-0465358059ed
+		summarizeBy: none
+		sourceColumn: logged_at
+
+		variation Variation
+			isDefault
+			relationship: b1904345-f4f0-4903-ade7-9476c4ec230e
+			defaultHierarchy: LocalDateTable_e6416af2-68d7-42a1-89fd-798b943259e4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition run_log = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "mining_dw"),
+				    etl_run_log = Source{[Schema="etl",Item="run_log"]}[Data]
+				in
+				    etl_run_log
+
