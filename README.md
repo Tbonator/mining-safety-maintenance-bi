@@ -144,15 +144,11 @@ Equipment is unrecorded in **55.8% of reports** and for **65 of 336 fatalities (
 
 ## Architecture and stack
 
-```text
-MSHA ZIP files
-  -> Python + dlt ingestion
-  -> PostgreSQL raw tables
-  -> dbt staging views -> intermediate business rules -> reporting marts
-  -> Power BI semantic model and report
+![Project architecture showing MSHA data ingestion with Python and dlt, Airflow orchestration, dbt transformations, the PostgreSQL warehouse, and Power BI reporting](docs/images/project-architecture.png)
 
-Airflow: scheduled ingestion -> raw-data asset -> dbt build -> documentation + run log
-```
+[Open the full-size architecture diagram](docs/images/project-architecture.png).
+
+**Architecture pattern: ELT** — source data is extracted and loaded first, then transformed within PostgreSQL using dbt. Airflow orchestrates the pipeline; Power BI's imported model requires its own refresh.
 
 | Component | Implementation |
 | --- | --- |
