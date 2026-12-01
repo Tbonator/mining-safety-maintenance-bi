@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "mine_workforce",
+  "displayName": "Mine & workforce detail",
+  "displayOption": "FitToWidth",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101923'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "100D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101923'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d443b2522ccab663f779",
+      "target": "243ae0425dae93dabb3e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d443b2522ccab663f779",
+      "target": "414204b0f1b4b9626f1f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d443b2522ccab663f779",
+      "target": "94d4f33096207f21a097",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d443b2522ccab663f779",
+      "target": "9bb3fd9c82fb6e66018a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d443b2522ccab663f779",
+      "target": "de9c9c07292dfa0f5c78",
+      "type": "NoFilter"
+    },
+    {
+      "source": "de9c9c07292dfa0f5c78",
+      "target": "243ae0425dae93dabb3e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "de9c9c07292dfa0f5c78",
+      "target": "414204b0f1b4b9626f1f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "de9c9c07292dfa0f5c78",
+      "target": "94d4f33096207f21a097",
+      "type": "DataFilter"
+    },
+    {
+      "source": "de9c9c07292dfa0f5c78",
+      "target": "9bb3fd9c82fb6e66018a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "de9c9c07292dfa0f5c78",
+      "target": "d443b2522ccab663f779",
+      "type": "DataFilter"
+    }
+  ]
+}

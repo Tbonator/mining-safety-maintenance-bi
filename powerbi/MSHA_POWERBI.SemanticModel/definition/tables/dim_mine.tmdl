@@ -1,0 +1,173 @@
+table dim_mine
+	lineageTag: e4012bba-6563-4925-ba2a-3c40845163bb
+
+	column mine_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 61844d8a-c22b-4b44-ba6f-d526f2def39a
+		summarizeBy: none
+		sourceColumn: mine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_name
+		dataType: string
+		lineageTag: a38594d7-810d-45d5-bfd7-2be4c1a9ed90
+		summarizeBy: none
+		sourceColumn: mine_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column commodity_type
+		dataType: string
+		lineageTag: 89e8e14b-4db3-40d2-bbeb-3876d0dbf687
+		summarizeBy: none
+		sourceColumn: commodity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_type
+		dataType: string
+		lineageTag: 922a939a-f081-4e75-80a6-55ed40f52373
+		summarizeBy: none
+		sourceColumn: mine_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_status
+		dataType: string
+		lineageTag: 9e67d975-9ffe-4db0-b066-a59bbc1db23e
+		summarizeBy: none
+		sourceColumn: mine_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_status_group
+		dataType: string
+		lineageTag: 7b58bd8c-48ac-4c0d-a52a-6ddbb0024f0d
+		summarizeBy: none
+		sourceColumn: mine_status_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column mine_status_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b7ca378-9c4a-4cf4-9cc1-fb2d7fb58a50
+		summarizeBy: none
+		sourceColumn: mine_status_date
+
+		variation Variation
+			isDefault
+			relationship: f801cdb3-7208-4985-8c82-7bad4eb1af13
+			defaultHierarchy: LocalDateTable_148c3df0-9426-414b-8493-aee61c9916a5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column controller_name
+		dataType: string
+		lineageTag: 41118649-8ec3-414e-9381-90787fdb12d9
+		summarizeBy: none
+		sourceColumn: controller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_name
+		dataType: string
+		lineageTag: 49afe950-2b08-4eb7-8a9d-019ed011ea1b
+		summarizeBy: none
+		sourceColumn: operator_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_code
+		dataType: string
+		lineageTag: 1e6b9b01-ade3-4399-8db5-f1b211b79299
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_name
+		dataType: string
+		lineageTag: f10990f2-33f9-472d-bf63-96f6bf5f4545
+		summarizeBy: none
+		sourceColumn: county_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column nearest_town
+		dataType: string
+		lineageTag: 81be55e3-d23d-4018-a832-f9bd78335296
+		summarizeBy: none
+		sourceColumn: nearest_town
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_sic
+		dataType: string
+		lineageTag: 902c71fc-a139-46ac-a421-b096ab9f1b6f
+		summarizeBy: none
+		sourceColumn: primary_sic
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_canvass
+		dataType: string
+		lineageTag: ca54db0d-1cfc-4810-ac76-ab9e58e50d25
+		summarizeBy: none
+		sourceColumn: primary_canvass
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f372286-3945-442f-abe4-c3fe91de4f76
+		summarizeBy: sum
+		sourceColumn: employee_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_valid_location
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ada15384-b944-4db6-a815-6232e5b71c7a
+		summarizeBy: none
+		sourceColumn: is_valid_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_latitude
+		dataType: double
+		lineageTag: bc5d8c4c-92d0-414b-ac3c-b13bebc31ddb
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: map_latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column map_longitude
+		dataType: double
+		lineageTag: ce8fa264-8fee-4eb9-8847-fcd42579e677
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: map_longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_mine = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "mining_dw"),
+				    marts_dim_mine = Source{[Schema="marts",Item="dim_mine"]}[Data]
+				in
+				    marts_dim_mine
+

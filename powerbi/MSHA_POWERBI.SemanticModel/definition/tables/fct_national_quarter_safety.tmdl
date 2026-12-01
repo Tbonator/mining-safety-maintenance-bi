@@ -1,0 +1,130 @@
+table fct_national_quarter_safety
+	lineageTag: e989be89-723b-494d-9239-fc71dfb698f6
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a8b336d-d202-4ed7-91d8-83027120d280
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = User
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e6977ace-dc1d-440d-9fbb-003246fb9bb2
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = User
+
+	column quarter_start_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3046e0dc-e5ac-461b-bb5d-17afaedcfc74
+		summarizeBy: none
+		sourceColumn: quarter_start_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_hours_worked
+		dataType: double
+		lineageTag: 0c6a34e3-0bf6-4e13-a346-d48c83b85d8d
+		summarizeBy: sum
+		sourceColumn: operator_hours_worked
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column contractor_hours_worked
+		dataType: double
+		lineageTag: 2a03b0da-5c6f-4f21-b7c8-63a21b059040
+		summarizeBy: sum
+		sourceColumn: contractor_hours_worked
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_hours_worked
+		dataType: double
+		lineageTag: e18415f7-680d-43d4-8a87-d6dac5edb30e
+		summarizeBy: sum
+		sourceColumn: total_hours_worked
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 39bb0fa2-fe39-472c-a943-515186e24b99
+		summarizeBy: sum
+		sourceColumn: accident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e92c28e0-c898-4ac7-87ac-17e0e05a44d3
+		summarizeBy: sum
+		sourceColumn: injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column nfdl_injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7939730e-3715-4fdc-9d70-d999545bb1e3
+		summarizeBy: sum
+		sourceColumn: nfdl_injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fatality_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e237547b-c3e2-45f0-acdf-3b711f01641e
+		summarizeBy: sum
+		sourceColumn: fatality_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column contractor_injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e392827-7fd9-45ff-9754-556a65bc645e
+		summarizeBy: sum
+		sourceColumn: contractor_injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_lost
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ee2934d-1cdb-413b-9e15-f012e1f75107
+		summarizeBy: sum
+		sourceColumn: days_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_national_quarter_safety = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "mining_dw"),
+				    marts_fct_national_quarter_safety = Source{[Schema="marts",Item="fct_national_quarter_safety"]}[Data]
+				in
+				    marts_fct_national_quarter_safety
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

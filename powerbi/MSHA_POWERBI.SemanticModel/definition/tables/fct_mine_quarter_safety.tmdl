@@ -1,0 +1,162 @@
+table fct_mine_quarter_safety
+	lineageTag: aba78145-5fad-4419-8827-036d8849a3eb
+
+	column mine_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d9eb11fa-72cb-410d-8e7e-9c73589715ca
+		summarizeBy: none
+		sourceColumn: mine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: c83881d0-1149-4827-9172-c618f715fd3b
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = User
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de2e427-fb70-4c99-ac3f-9adfa8b91128
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = User
+
+	column hours_worked
+		dataType: double
+		lineageTag: df028850-1991-4e2e-a588-9eebee5e6fa1
+		summarizeBy: sum
+		sourceColumn: hours_worked
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_employee_count
+		dataType: double
+		lineageTag: 91167dc6-e080-4b7b-a29a-b1e75ca89d3b
+		summarizeBy: sum
+		sourceColumn: avg_employee_count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column coal_production_tons
+		dataType: double
+		lineageTag: 3e9c6dd7-8ff3-47b3-99ae-8e422020f0b9
+		summarizeBy: sum
+		sourceColumn: coal_production_tons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 46f105b4-f6c2-4984-abbf-584b8ec13689
+		summarizeBy: sum
+		sourceColumn: accident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bf20302e-e550-48ac-b9e3-43421f532374
+		summarizeBy: sum
+		sourceColumn: injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column nfdl_injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cdc068a4-0e08-471d-ac18-2776d4e9e732
+		summarizeBy: sum
+		sourceColumn: nfdl_injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fatality_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a3202a7-10e0-4883-a888-ab1757c4e055
+		summarizeBy: sum
+		sourceColumn: fatality_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c5894dab-0e5d-47dd-be2e-1201c25c01f1
+		summarizeBy: sum
+		sourceColumn: operator_injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_nfdl_injury_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 68a5f844-9ca3-4f25-8b8b-1824a1b1b31e
+		summarizeBy: sum
+		sourceColumn: operator_nfdl_injury_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column operator_fatality_count
+		dataType: int64
+		formatString: 0
+		lineageTag: dfdf26e6-d3fb-4d73-a2c0-9b4c287ed27c
+		summarizeBy: sum
+		sourceColumn: operator_fatality_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_lost
+		dataType: int64
+		formatString: 0
+		lineageTag: 2030b7b6-e700-48e6-b8ad-99672ab99977
+		summarizeBy: sum
+		sourceColumn: days_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_hours_reported
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6a0b703b-234b-4271-8a41-0109af4cad93
+		summarizeBy: none
+		sourceColumn: has_hours_reported
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_start_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c296049-538d-4bef-b6f2-61b761cc92aa
+		summarizeBy: none
+		sourceColumn: quarter_start_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_mine_quarter_safety = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "mining_dw"),
+				    marts_fct_mine_quarter_safety = Source{[Schema="marts",Item="fct_mine_quarter_safety"]}[Data]
+				in
+				    marts_fct_mine_quarter_safety
+

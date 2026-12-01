@@ -1,0 +1,6 @@
+# Local settings, editor state and imported-data caches
+**/.pbi/
+
+# Local authoring and validation helpers
+/build_recruiter_report.py
+/validate_recruiter_report.py
