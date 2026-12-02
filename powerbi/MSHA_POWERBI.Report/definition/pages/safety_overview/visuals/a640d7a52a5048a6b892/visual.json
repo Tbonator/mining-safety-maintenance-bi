@@ -10,7 +10,7 @@
     "tabOrder": 14
   },
   "visual": {
-    "visualType": "azureMap",
+    "visualType": "map",
     "query": {
       "queryState": {
         "Category": {
@@ -37,17 +37,22 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_mine"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_mine"
+                        }
+                      },
+                      "Property": "map_latitude"
                     }
                   },
-                  "Property": "map_latitude"
+                  "Function": 1
                 }
               },
-              "queryRef": "dim_mine.map_latitude",
-              "nativeQueryRef": "map_latitude"
+              "queryRef": "Avg(dim_mine.map_latitude)",
+              "nativeQueryRef": "Average of map_latitude"
             }
           ]
         },
@@ -55,17 +60,22 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_mine"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_mine"
+                        }
+                      },
+                      "Property": "map_longitude"
                     }
                   },
-                  "Property": "map_longitude"
+                  "Function": 1
                 }
               },
-              "queryRef": "dim_mine.map_longitude",
-              "nativeQueryRef": "map_longitude"
+              "queryRef": "Avg(dim_mine.map_longitude)",
+              "nativeQueryRef": "Average of map_longitude"
             }
           ]
         },
@@ -150,20 +160,17 @@
       }
     },
     "objects": {
-      "bubbleLayer": [
+      "dataPoint": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "sizeByValue": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#52C4C5'"
+                    }
+                  }
                 }
               }
             }
