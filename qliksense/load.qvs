@@ -1,0 +1,89 @@
+// MSHA Mining Intelligence -- Qlik Sense load script.
+// Create a PostgreSQL connection named MSHA_PostgreSQL in Qlik first.
+// Connection credentials belong in Qlik's connection settings, never this file.
+SET ThousandSep=',';
+SET DecimalSep='.';
+SET DateFormat='YYYY-MM-DD';
+SET TimestampFormat='YYYY-MM-DD hh:mm:ss';
+SET HidePrefix='%';
+
+LIB CONNECT TO 'MSHA_PostgreSQL';
+
+// This table owns all shared mine and quarter dimensions. Both local facts
+// associate through ONE key, avoiding synthetic keys and circular references.
+MineQuarterLink:
+SQL SELECT
+    k.mine_id::text || '|' || k.calendar_year::text || '|' || k.calendar_quarter::text AS "%MineQuarterKey",
+    k.mine_id AS "MineID",
+    m.mine_name AS "MineName",
+    m.state_code AS "State",
+    m.commodity_type AS "Commodity",
+    m.mine_type AS "MineType",
+    m.mine_status_group AS "CurrentMineStatus",
+    k.calendar_year AS "Year",
+    k.calendar_quarter AS "Quarter",
+    k.calendar_year::text || '-Q' || k.calendar_quarter::text AS "YearQuarter",
+    k.calendar_year * 10 + k.calendar_quarter AS "YearQuarterSort"
+FROM (
+    SELECT mine_id, calendar_year, calendar_quarter FROM marts.fct_accidents
+    UNION
+    SELECT mine_id, calendar_year, calendar_quarter FROM marts.fct_mine_quarter_safety
+) k
+LEFT JOIN marts.dim_mine m ON m.mine_id = k.mine_id;
+
+AccidentFacts:
+LOAD *, Date(Date#(AccidentDateText, 'YYYY-MM-DD')) AS AccidentDate;
+SQL SELECT
+    mine_id::text || '|' || calendar_year::text || '|' || calendar_quarter::text AS "%MineQuarterKey",
+    document_no AS "AccidentReportID",
+    to_char(accident_date, 'YYYY-MM-DD') AS "AccidentDateText",
+    equipment_group AS "EquipmentGroup",
+    equipment_type AS "EquipmentType",
+    equipment_manufacturer AS "EquipmentManufacturer",
+    severity_group AS "Severity",
+    severity_sort AS "SeveritySort",
+    classification AS "Classification",
+    activity AS "Activity",
+    occupation AS "Occupation",
+    mine_experience_band AS "ExperienceBand",
+    mine_experience_band_sort AS "ExperienceBandSort",
+    CASE WHEN is_injury THEN 1 ELSE 0 END AS "IsInjury",
+    CASE WHEN is_fatal THEN 1 ELSE 0 END AS "IsFatal",
+    CASE WHEN is_equipment_recorded THEN 1 ELSE 0 END AS "IsEquipmentRecorded",
+    CASE WHEN is_mobile_equipment THEN 1 ELSE 0 END AS "IsMobileEquipment",
+    CASE WHEN is_contractor_injury THEN 1 ELSE 0 END AS "IsContractorInjury",
+    days_lost AS "AccidentDaysLost"
+FROM marts.fct_accidents;
+DROP FIELD AccidentDateText FROM AccidentFacts;
+
+OperatorQuarterFacts:
+SQL SELECT
+    mine_id::text || '|' || calendar_year::text || '|' || calendar_quarter::text AS "%MineQuarterKey",
+    operator_injury_count AS "OperatorInjuries",
+    hours_worked AS "OperatorHours",
+    operator_fatality_count AS "OperatorFatalities"
+FROM marts.fct_mine_quarter_safety;
+
+// Intentionally independent of local selections. These fields must NOT be
+// renamed to Year, Quarter, YearQuarter, MineID, etc.
+NationalQuarterFacts:
+SQL SELECT
+    calendar_year AS "NationalYear",
+    calendar_quarter AS "NationalQuarter",
+    calendar_year::text || '-Q' || calendar_quarter::text AS "NationalYearQuarter",
+    calendar_year * 10 + calendar_quarter AS "NationalYearQuarterSort",
+    injury_count AS "NationalInjuries",
+    fatality_count AS "NationalFatalities",
+    total_hours_worked AS "NationalHours"
+FROM marts.fct_national_quarter_safety;
+
+PipelineStatus:
+LOAD Timestamp(Timestamp#(LastSuccessfulLoadSAST, 'YYYY-MM-DD hh:mm:ss')) AS LastSuccessfulLoadSAST;
+SQL SELECT to_char(MAX(logged_at) AT TIME ZONE 'Africa/Johannesburg', 'YYYY-MM-DD HH24:MI:SS') AS "LastSuccessfulLoadSAST"
+FROM etl.run_log WHERE status = 'success';
+
+// Quarterly operator exposure is not available by equipment, experience,
+// severity or accident day. These selections would otherwise limit exposure
+// to quarters containing matching reports. Guard the operator measures.
+// True() includes selected values that have become excluded by other choices.
+SET vAccidentDetailSelections=GetSelectedCount(AccidentReportID,True())+GetSelectedCount(AccidentDate,True())+GetSelectedCount(EquipmentGroup,True())+GetSelectedCount(EquipmentType,True())+GetSelectedCount(EquipmentManufacturer,True())+GetSelectedCount(Severity,True())+GetSelectedCount(SeveritySort,True())+GetSelectedCount(Classification,True())+GetSelectedCount(Activity,True())+GetSelectedCount(Occupation,True())+GetSelectedCount(ExperienceBand,True())+GetSelectedCount(ExperienceBandSort,True())+GetSelectedCount(IsInjury,True())+GetSelectedCount(IsFatal,True())+GetSelectedCount(IsEquipmentRecorded,True())+GetSelectedCount(IsMobileEquipment,True())+GetSelectedCount(IsContractorInjury,True())+GetSelectedCount(AccidentDaysLost,True());

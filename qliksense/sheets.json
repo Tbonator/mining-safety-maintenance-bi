@@ -1,0 +1,152 @@
+{
+  "status": "Manual sheet authoring specification; not a Qlik app import.",
+  "grid": {
+    "columns": 24,
+    "rows": 12,
+    "filter_band": "top 2 rows",
+    "kpi_band": "next 2 rows",
+    "chart_band": "remaining rows"
+  },
+  "theme": "Mining Intelligence Dark",
+  "sheets": [
+    {
+      "title": "Safety overview",
+      "filters": [
+        "Year",
+        "State",
+        "Commodity",
+        "MineType"
+      ],
+      "kpis": [
+        "Accidents",
+        "Injuries",
+        "Fatalities",
+        "Days Lost"
+      ],
+      "charts": [
+        {
+          "type": "line",
+          "title": "Reported incidents by quarter",
+          "dimension": "YearQuarter",
+          "measure": "Accidents",
+          "sort": "YearQuarterSort ascending"
+        },
+        {
+          "type": "bar",
+          "title": "Reports by severity",
+          "dimension": "Severity",
+          "measure": "Accidents",
+          "sort": "SeveritySort ascending"
+        }
+      ]
+    },
+    {
+      "title": "Equipment safety priorities",
+      "filters": [
+        "Year",
+        "State",
+        "Commodity",
+        "EquipmentGroup"
+      ],
+      "kpis": [
+        "Accidents",
+        "Fatalities",
+        "Days Lost",
+        "% Equipment Recorded"
+      ],
+      "charts": [
+        {
+          "type": "bar",
+          "title": "Fatalities by equipment group",
+          "dimension": "EquipmentGroup",
+          "measure": "Fatalities",
+          "sort": "Fatalities descending"
+        },
+        {
+          "type": "table",
+          "title": "Equipment frequency and severity",
+          "dimensions": [
+            "EquipmentGroup"
+          ],
+          "measures": [
+            "Accidents",
+            "Fatalities",
+            "Days Lost",
+            "Fatalities per 1,000 Accidents",
+            "Avg Days Lost per Accident"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mine & workforce detail",
+      "filters": [
+        "Year",
+        "State",
+        "Commodity",
+        "MineName"
+      ],
+      "kpis": [
+        "Operator Injuries",
+        "Operator Hours",
+        "Operator Injury Rate",
+        "Days Lost"
+      ],
+      "charts": [
+        {
+          "type": "bar",
+          "title": "Injuries by experience at mine",
+          "dimension": "ExperienceBand",
+          "measure": "Injuries",
+          "sort": "ExperienceBandSort ascending"
+        },
+        {
+          "type": "table",
+          "title": "Mine comparison",
+          "dimensions": [
+            "MineID",
+            "MineName"
+          ],
+          "measures": [
+            "Operator Injuries",
+            "Operator Hours",
+            "Operator Injury Rate",
+            "Days Lost"
+          ]
+        }
+      ],
+      "selection_note": "Operator KPIs return null under accident-detail selections, including selections in the experience chart. Clear accident-detail selections to restore operator results."
+    },
+    {
+      "title": "National safety benchmark",
+      "filters": [
+        "NationalYear",
+        "NationalQuarter"
+      ],
+      "kpis": [
+        "All-Injury Rate",
+        "National Injuries",
+        "National Fatalities",
+        "Total Hours"
+      ],
+      "charts": [
+        {
+          "type": "line",
+          "title": "National all-injury rate by quarter",
+          "dimension": "NationalYearQuarter",
+          "measure": "All-Injury Rate",
+          "sort": "NationalYearQuarterSort ascending"
+        },
+        {
+          "type": "kpi",
+          "measure": "All-Injury Rate vs PY %"
+        },
+        {
+          "type": "kpi",
+          "measure": "Last Successful Load"
+        }
+      ],
+      "selection_note": "Uses separate national fields. Local Year, State, EquipmentGroup and mine filters intentionally do not apply."
+    }
+  ]
+}

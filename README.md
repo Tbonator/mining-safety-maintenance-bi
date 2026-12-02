@@ -57,6 +57,14 @@ The national page combines operator and contractor hours to calculate injury rat
 
 To reproduce the findings below, refresh the imported model, select **2015–2025**, and clear local slicers, including the Underground selection shown in the Safety overview screenshot.
 
+## Qlik Sense version
+
+A [Qlik Sense starter kit](qliksense/README.md) reuses the same warehouse and metric definitions. It includes a PostgreSQL load script, **18 master-measure expressions**, the same four analytical sheet specifications, and an installable navy/teal theme package.
+
+The Qlik model connects accident and operator facts through a mine-quarter link table to avoid unintended multi-field associations. National measures use independent year and quarter filters, and operator measures are guarded against accident-detail selections that have no matching exposure denominator.
+
+**Status:** source SQL has been checked against PostgreSQL, but Qlik Sense is not yet set up. A native `.qvf` app, Qlik reload, rendered sheets and Qlik screenshots remain pending; the existing Power BI screenshots do not represent Qlik Sense.
+
 ## Verified business insights
 
 **Analysis reviewed: 1 December 2026.** Findings below were recalculated with read-only SQL against the local warehouse, using the same definitions as the report measures. They are not estimates taken from the design mockup.
@@ -159,7 +167,8 @@ Equipment is unrecorded in **55.8% of reports** and for **65 of 336 fatalities (
 | BI | Existing Power BI project with DAX measures and four report pages |
 | Validation | Uniqueness, relationships, date parsing, equipment mapping, fatality reconciliation and published-rate comparison |
 | Environment | Docker Compose runs PostgreSQL and Airflow services; the Airflow image includes ingestion dependencies and a separate dbt virtual environment |
-| Future extensions | QlikView reporting and synthetic maintenance data sharing the equipment dimension |
+| Qlik Sense | Starter load script, measures, sheet specifications and dark theme; native app setup and validation pending |
+| Future extensions | Qlik Sense app completion and synthetic maintenance data sharing the equipment dimension |
 
 The source files are configured in [ingestion/msha.py](ingestion/msha.py). See the [dbt overview](dbt/mining_dw/models/overview.md), [model descriptions](dbt/mining_dw/models/marts/_marts__models.yml), and [business definitions](dbt/mining_dw/models/marts/_marts__docs.md).
 

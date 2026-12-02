@@ -1,0 +1,37 @@
+{
+  "_inherit": true,
+  "_cards": true,
+  "color": "#EDF3F7",
+  "backgroundColor": "#101923",
+  "fontFamily": "Segoe UI, Arial, sans-serif",
+  "fontSize": "14px",
+  "dataColors": {
+    "primaryColor": "#52C4C5",
+    "othersColor": "#86AFC4",
+    "errorColor": "#F29483",
+    "nullColor": "#91A2AF"
+  },
+  "object": {
+    "backgroundColor": "#1B2B36",
+    "borderRadius": "8px",
+    "borderWidth": "0px",
+    "padding": "12px",
+    "title": {
+      "main": { "color": "#EDF3F7", "fontSize": "16px" },
+      "subTitle": { "color": "#B4C3CF", "fontSize": "12px" },
+      "footer": { "color": "#B4C3CF", "backgroundColor": "#1B2B36" }
+    },
+    "label": { "name": { "color": "#B4C3CF" }, "value": { "color": "#EDF3F7" } },
+    "axis": {
+      "title": { "color": "#B4C3CF" },
+      "label": { "name": { "color": "#B4C3CF" } },
+      "line": { "major": { "color": "#304552" }, "minor": { "color": "#304552" } }
+    },
+    "grid": { "line": { "major": { "color": "#304552" }, "minor": { "color": "#304552" } } },
+    "straightTable": {
+      "header": { "color": "#B4C3CF", "backgroundColor": "#1B2B36" },
+      "content": { "color": "#EDF3F7", "backgroundColor": "#1B2B36" }
+    },
+    "listBox": { "title": { "main": { "color": "#EDF3F7" } }, "content": { "color": "#B4C3CF" } }
+  }
+}

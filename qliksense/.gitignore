@@ -1,0 +1,5 @@
+# Local validation helper and generated reload data
+/validate_sources.py
+*.qvd
+*.log
+/data/

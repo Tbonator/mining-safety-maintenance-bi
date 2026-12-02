@@ -1,0 +1,131 @@
+{
+  "status": "Authoring specification; create master measures in Qlik. Not an app import file.",
+  "measures": [
+    {
+      "name": "Accidents",
+      "expression": "Count(AccidentReportID)",
+      "format": "#,##0",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "name": "Injuries",
+      "expression": "Sum(IsInjury)",
+      "format": "#,##0",
+      "scope": "local",
+      "note": "Counts flagged employee injury reports, including fatalities; does not sum the raw injury_count field."
+    },
+    {
+      "name": "Fatalities",
+      "expression": "Sum(IsFatal)",
+      "format": "#,##0",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "name": "Days Lost",
+      "expression": "Sum(AccidentDaysLost)",
+      "format": "#,##0",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "name": "Avg Days Lost per Accident",
+      "expression": "If(Count(AccidentReportID)>0, Sum(AccidentDaysLost)/Count(AccidentReportID))",
+      "format": "0.0",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "name": "Fatalities per 1,000 Accidents",
+      "expression": "If(Count(AccidentReportID)>0, Sum(IsFatal)*1000/Count(AccidentReportID))",
+      "format": "0.0",
+      "scope": "local",
+      "note": "Severity among recorded reports, not risk per equipment operating hour."
+    },
+    {
+      "name": "% Equipment Recorded",
+      "expression": "If(Count(AccidentReportID)>0, Sum(IsEquipmentRecorded)/Count(AccidentReportID))",
+      "format": "0.0%",
+      "scope": "local",
+      "note": ""
+    },
+    {
+      "name": "Operator Injuries",
+      "expression": "If($(vAccidentDetailSelections)=0, Sum(OperatorInjuries))",
+      "format": "#,##0",
+      "scope": "operator",
+      "note": "Returns null when accident-detail selections would invalidate quarterly exposure. Clear those selections first."
+    },
+    {
+      "name": "Operator Hours",
+      "expression": "If($(vAccidentDetailSelections)=0, Sum(OperatorHours))",
+      "format": "#,##0",
+      "scope": "operator",
+      "note": "Returns null when accident-detail selections would invalidate quarterly exposure. Clear those selections first."
+    },
+    {
+      "name": "Operator Injury Rate",
+      "expression": "If($(vAccidentDetailSelections)=0 and Sum(OperatorHours)>0, Sum(OperatorInjuries)*200000/Sum(OperatorHours))",
+      "format": "0.00",
+      "scope": "operator",
+      "note": "Operator-only injuries and hours. Blank under accident-detail selections."
+    },
+    {
+      "name": "National Injuries",
+      "expression": "Sum(NationalInjuries)",
+      "format": "#,##0",
+      "scope": "national",
+      "note": ""
+    },
+    {
+      "name": "National Fatalities",
+      "expression": "Sum(NationalFatalities)",
+      "format": "#,##0",
+      "scope": "national",
+      "note": ""
+    },
+    {
+      "name": "Total Hours",
+      "expression": "Sum(NationalHours)",
+      "format": "#,##0",
+      "scope": "national",
+      "note": ""
+    },
+    {
+      "name": "All-Injury Rate",
+      "expression": "If(Sum(NationalHours)>0, Sum(NationalInjuries)*200000/Sum(NationalHours))",
+      "format": "0.00",
+      "scope": "national",
+      "note": ""
+    },
+    {
+      "name": "Fatal Injury Rate",
+      "expression": "If(Sum(NationalHours)>0, Sum(NationalFatalities)*200000/Sum(NationalHours))",
+      "format": "0.000",
+      "scope": "national",
+      "note": ""
+    },
+    {
+      "name": "All-Injury Rate PY",
+      "expression": "If(GetSelectedCount(NationalYear,True())=1 and GetSelectedCount(NationalYearQuarter,True())=0 and GetSelectedCount(NationalYearQuarterSort,True())=0 and Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalHours)>0, (Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalInjuries)*200000/Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalHours)))",
+      "format": "0.00",
+      "scope": "national",
+      "note": "Select exactly one NationalYear; NationalQuarter selections are retained. Blank for all-years or direct quarter-label selections."
+    },
+    {
+      "name": "All-Injury Rate vs PY %",
+      "expression": "If(GetSelectedCount(NationalYear,True())=1 and GetSelectedCount(NationalYearQuarter,True())=0 and GetSelectedCount(NationalYearQuarterSort,True())=0 and Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalHours)>0 and Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalInjuries)>0 and Sum(NationalHours)>0, ((Sum(NationalInjuries)*200000/Sum(NationalHours))-(Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalInjuries)*200000/Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalHours)))/(Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalInjuries)*200000/Sum({<NationalYear={$(=Only(NationalYear)-1)},NationalYearQuarter=,NationalYearQuarterSort=>} NationalHours)))",
+      "format": "+0.0%;-0.0%;0.0%",
+      "scope": "national",
+      "note": "Compares selected quarter(s) in one year with the same quarter(s) in the previous year."
+    },
+    {
+      "name": "Last Successful Load",
+      "expression": "Timestamp(Max(LastSuccessfulLoadSAST),'DD MMM YYYY hh:mm')",
+      "format": "timestamp",
+      "scope": "pipeline",
+      "note": "Converted explicitly to Africa/Johannesburg in the source SQL."
+    }
+  ]
+}

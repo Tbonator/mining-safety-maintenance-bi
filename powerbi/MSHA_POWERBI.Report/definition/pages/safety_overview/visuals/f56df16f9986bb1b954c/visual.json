@@ -3,7 +3,7 @@
   "name": "f56df16f9986bb1b954c",
   "position": {
     "x": 32,
-    "y": 681,
+    "y": 1041,
     "z": 3,
     "height": 32,
     "width": 1216,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "MSHA reports include injury, illness and no-injury records. Injuries include fatalities. Select a chart to filter the page.",
+                    "value": "Injuries include fatalities. The map shows only mines with valid coordinates; other visuals include all locations. Select a chart or mine to filter the page.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
